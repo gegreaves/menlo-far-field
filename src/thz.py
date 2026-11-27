@@ -67,6 +67,10 @@ class THzSpectrum:
         return cls(data, metadata)
 
     @property
+    def amplitude(self):
+        return np.abs(self.data['Spectrum (a.u.)'].values)
+
+    @property
     def amplitude_db(self):
         return 20 * np.log10(np.abs(self.amplitude))
 
@@ -112,8 +116,16 @@ class OpticalProperties:
         self.absorption_coefficient = absorption_coefficient
         self.permittivity = permittivity
         self.conductivity = None
-
+        
     def plot(self, property="refractive_index", ax=None,
              freq_range=None, **kwargs):
         return plot_optical_properties(self, property=property, ax=ax,
                                        freq_range=freq_range, **kwargs)
+
+    @property
+    def conductivity_real(self):
+        if self.conductivity is not None:
+            return np.real(self.conductivity)
+        else:
+            raise ValueError("Conductivty data is required to calculate the "
+                             "real part of the conductivity.")

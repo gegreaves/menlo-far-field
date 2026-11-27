@@ -66,11 +66,14 @@ PROPERTY_LABELS = {
                                r"Absorption Coefficient,$\alpha$ (cm$^{-1}$)",
                                'complex': False},
     "permittivity": {'title': "Complex Permittivity",
-                     'ylabel': r"Complex Permittivity, $\epsilon$",
+                     'ylabel': r"Complex Permittivity, $\epsilon_r$",
                      'complex': True},
     "conductivity": {'title': "Complex Conductivity",
                      'ylabel': r"Complex Conductivity, $\sigma$ (S/m)",
-                     'complex': True}
+                     'complex': True},
+    "conductivity_real": {'title': "Conductivity (Real)",
+                          'ylabel': r"Real Conductivity, $\sigma_1$ (S/m)",
+                          'complex': False}
     }
 
 
