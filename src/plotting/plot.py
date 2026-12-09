@@ -90,7 +90,8 @@ def plot_optical_properties(OpticalProperties, property="refractive_index",
                 label=f"{label} - Real", **kwargs)
         ax.plot(OpticalProperties.frequency,
                 np.imag(getattr(OpticalProperties, property)),
-                label=f"{label} - Imaginary", **kwargs)
+                label=f"{label} - Imaginary", **kwargs,
+                linestyle="--")
         ax.legend()
     else:
         ax.plot(OpticalProperties.frequency,
